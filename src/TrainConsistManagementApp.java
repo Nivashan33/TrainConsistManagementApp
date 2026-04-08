@@ -1,35 +1,34 @@
-class InvalidCapacityException extends Exception {
-    public InvalidCapacityException(String message) {
+class CargoSafetyException extends RuntimeException {
+    public CargoSafetyException(String message) {
         super(message);
     }
 }
-class PassengerBogie {
-    String name;
-    int capacity;
-    PassengerBogie(String name, int capacity) throws InvalidCapacityException {
-        if (capacity <= 0) {
-            throw new InvalidCapacityException("Capacity must be greater than 0");
-        }
-        this.name = name;
-        this.capacity = capacity;
+class GoodsBogie {
+    String shape;
+    String cargo;
+    GoodsBogie(String shape) {
+        this.shape = shape;
     }
-    @Override
-    public String toString() {
-        return name + " (" + capacity + ")";
+    void assignCargo(String cargo) {
+        try {
+            if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
+                throw new CargoSafetyException("Unsafe cargo assignment!");
+            }
+            this.cargo = cargo;
+            System.out.println("Cargo assigned successfully: " + cargo);
+        } catch (CargoSafetyException e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("Cargo assignment attempt completed.");
+        }
     }
 }
 public class TrainConsistManagementApp {
     public static void main(String[] args) {
         System.out.println("=== Train Consist Management App ===");
-        try {
-            PassengerBogie b1 = new PassengerBogie("Sleeper", 72);
-            System.out.println("Created: " + b1);
-            PassengerBogie b2 = new PassengerBogie("AC Chair", 0);
-            System.out.println("Created: " + b2);
-        } catch (InvalidCapacityException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
+        GoodsBogie bogie = new GoodsBogie("Rectangular");
+        bogie.assignCargo("Petroleum");
+        bogie.assignCargo("Coal");
         System.out.println("Program continues safely...");
     }
 }
-
