@@ -22,13 +22,10 @@ public class TrainConsistManagementApp {
         bogieList.add(new Bogie("AC Chair", 60, "Passenger"));
         bogieList.add(new Bogie("First Class", 40, "Passenger"));
         bogieList.add(new Bogie("Cargo", 100, "Goods"));
-        bogieList.add(new Bogie("Parcel", 80, "Goods"));
-        System.out.println("\n--- Grouping Bogies by Type ---");
-        Map<String, List<Bogie>> groupedBogies =
-                bogieList.stream()
-                        .collect(Collectors.groupingBy(b -> b.type));
-        for (String type : groupedBogies.keySet()) {
-            System.out.println(type + " Bogies: " + groupedBogies.get(type));
-        }
+        System.out.println("\n--- Total Seating Capacity ---");
+        int totalCapacity = bogieList.stream()
+                .map(b -> b.capacity)
+                .reduce(0, Integer::sum);
+        System.out.println("Total Capacity: " + totalCapacity);
     }
 }
