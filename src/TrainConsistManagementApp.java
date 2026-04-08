@@ -1,3 +1,4 @@
+import java.util.Arrays;
 import java.util.Scanner;
 public class TrainConsistManagementApp {
     public static void main(String[] args) {
@@ -6,11 +7,19 @@ public class TrainConsistManagementApp {
         Scanner sc = new Scanner(System.in);
         System.out.print("Enter Bogie ID to search: ");
         String key = sc.nextLine();
+        int low = 0;
+        int high = bogieIDs.length - 1;
         boolean found = false;
-        for (String id : bogieIDs) {
-            if (id.equals(key)) {
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            int result = key.compareTo(bogieIDs[mid]);
+            if (result == 0) {
                 found = true;
                 break;
+            } else if (result > 0) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
             }
         }
         if (found) {
