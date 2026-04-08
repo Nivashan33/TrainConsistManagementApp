@@ -1,37 +1,35 @@
-import java.util.*;
-import java.util.stream.Collectors;
-class Bogie {
+class InvalidCapacityException extends Exception {
+    public InvalidCapacityException(String message) {
+        super(message);
+    }
+}
+class PassengerBogie {
     String name;
     int capacity;
-    Bogie(String name, int capacity) {
+    PassengerBogie(String name, int capacity) throws InvalidCapacityException {
+        if (capacity <= 0) {
+            throw new InvalidCapacityException("Capacity must be greater than 0");
+        }
         this.name = name;
         this.capacity = capacity;
+    }
+    @Override
+    public String toString() {
+        return name + " (" + capacity + ")";
     }
 }
 public class TrainConsistManagementApp {
     public static void main(String[] args) {
         System.out.println("=== Train Consist Management App ===");
-        List<Bogie> bogieList = new ArrayList<>();
-        for (int i = 0; i < 10000; i++) {
-            bogieList.add(new Bogie("Bogie" + i, i % 100));
+        try {
+            PassengerBogie b1 = new PassengerBogie("Sleeper", 72);
+            System.out.println("Created: " + b1);
+            PassengerBogie b2 = new PassengerBogie("AC Chair", 0);
+            System.out.println("Created: " + b2);
+        } catch (InvalidCapacityException e) {
+            System.out.println("Error: " + e.getMessage());
         }
-        long startLoop = System.nanoTime();
-        List<Bogie> loopResult = new ArrayList<>();
-        for (Bogie b : bogieList) {
-            if (b.capacity > 50) {
-                loopResult.add(b);
-            }
-        }
-        long endLoop = System.nanoTime();
-        long loopTime = endLoop - startLoop;
-        long startStream = System.nanoTime();
-        List<Bogie> streamResult = bogieList.stream()
-                .filter(b -> b.capacity > 50)
-                .collect(Collectors.toList());
-        long endStream = System.nanoTime();
-        long streamTime = endStream - startStream;
-        System.out.println("\n--- Performance Comparison ---");
-        System.out.println("Loop Time (ns): " + loopTime);
-        System.out.println("Stream Time (ns): " + streamTime);
+        System.out.println("Program continues safely...");
     }
 }
+
