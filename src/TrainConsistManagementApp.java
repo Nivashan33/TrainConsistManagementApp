@@ -1,31 +1,28 @@
 import java.util.*;
-import java.util.regex.Pattern;
-import java.util.regex.Matcher;
+class GoodsBogie {
+    String type;
+    String cargo;
+    GoodsBogie(String type, String cargo) {
+        this.type = type;
+        this.cargo = cargo;
+    }
+}
 public class TrainConsistManagementApp {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
         System.out.println("=== Train Consist Management App ===");
-        System.out.print("Enter Train ID: ");
-        String trainId = sc.nextLine();
-        System.out.print("Enter Cargo Code: ");
-        String cargoCode = sc.nextLine();
-        String trainPatternStr = "TRN-\\d{4}";
-        String cargoPatternStr = "PET-[A-Z]{2}";
-        Pattern trainPattern = Pattern.compile(trainPatternStr);
-        Pattern cargoPattern = Pattern.compile(cargoPatternStr);
-        Matcher trainMatcher = trainPattern.matcher(trainId);
-        Matcher cargoMatcher = cargoPattern.matcher(cargoCode);
-        System.out.println("\n--- Validation Result ---");
-        if (trainMatcher.matches()) {
-            System.out.println("Valid Train ID");
+        List<GoodsBogie> goodsList = new ArrayList<>();
+        goodsList.add(new GoodsBogie("Cylindrical", "Petroleum"));
+        goodsList.add(new GoodsBogie("Box", "Coal"));
+        goodsList.add(new GoodsBogie("Flatbed", "Steel"));
+        System.out.println("\n--- Safety Compliance Check ---");
+        boolean isSafe = goodsList.stream()
+                .allMatch(b ->
+                        (!b.type.equals("Cylindrical") || b.cargo.equals("Petroleum"))
+                );
+        if (isSafe) {
+            System.out.println("Train is SAFE and compliant.");
         } else {
-            System.out.println("Invalid Train ID");
+            System.out.println("Train is NOT SAFE.");
         }
-        if (cargoMatcher.matches()) {
-            System.out.println("Valid Cargo Code");
-        } else {
-            System.out.println("Invalid Cargo Code");
-        }
-        sc.close();
     }
 }
