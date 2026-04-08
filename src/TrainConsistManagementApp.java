@@ -4,6 +4,8 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.LinkedList;
 import java.util.LinkedHashSet;
+import java.util.HashMap;
+import java.util.Map;
 public class TrainConsistManagementApp {
     public static void main(String[] args) {
         System.out.println("=== Train Consist Management App ===");
@@ -15,9 +17,8 @@ public class TrainConsistManagementApp {
         trainConsist.add("First Class");
         trainConsist.remove("AC Chair");
         if (trainConsist.contains("Sleeper")) {
-            System.out.println("Sleeper bogie exists in the train.");
+            System.out.println("Sleeper bogie exists.");
         }
-        System.out.println("Final Train Consist: " + trainConsist);
         Set<Integer> bogieIDs = new HashSet<>();
         bogieIDs.add(101);
         bogieIDs.add(102);
@@ -33,14 +34,22 @@ public class TrainConsistManagementApp {
         linkedTrain.add(2, "Pantry Car");
         linkedTrain.removeFirst();
         linkedTrain.removeLast();
-        System.out.println("Final Ordered Train Consist: " + linkedTrain);
-        System.out.println("\n--- Train Formation using LinkedHashSet ---");
+        System.out.println("Ordered Train: " + linkedTrain);
         LinkedHashSet<String> formation = new LinkedHashSet<>();
         formation.add("Engine");
         formation.add("Sleeper");
         formation.add("Cargo");
         formation.add("Guard");
         formation.add("Sleeper");
-        System.out.println("Final Train Formation: " + formation);
+        System.out.println("Formation: " + formation);
+        System.out.println("\n--- Bogie Capacity Mapping ---");
+        HashMap<String, Integer> capacityMap = new HashMap<>();
+        capacityMap.put("Sleeper", 72);
+        capacityMap.put("AC Chair", 60);
+        capacityMap.put("First Class", 40);
+        for (Map.Entry<String, Integer> entry : capacityMap.entrySet()) {
+            System.out.println("Bogie: " + entry.getKey() +
+                    " | Capacity: " + entry.getValue());
+        }
     }
 }
