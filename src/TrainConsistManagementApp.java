@@ -1,28 +1,37 @@
 import java.util.*;
-class GoodsBogie {
-    String type;
-    String cargo;
-    GoodsBogie(String type, String cargo) {
-        this.type = type;
-        this.cargo = cargo;
+import java.util.stream.Collectors;
+class Bogie {
+    String name;
+    int capacity;
+    Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
     }
 }
 public class TrainConsistManagementApp {
     public static void main(String[] args) {
         System.out.println("=== Train Consist Management App ===");
-        List<GoodsBogie> goodsList = new ArrayList<>();
-        goodsList.add(new GoodsBogie("Cylindrical", "Petroleum"));
-        goodsList.add(new GoodsBogie("Box", "Coal"));
-        goodsList.add(new GoodsBogie("Flatbed", "Steel"));
-        System.out.println("\n--- Safety Compliance Check ---");
-        boolean isSafe = goodsList.stream()
-                .allMatch(b ->
-                        (!b.type.equals("Cylindrical") || b.cargo.equals("Petroleum"))
-                );
-        if (isSafe) {
-            System.out.println("Train is SAFE and compliant.");
-        } else {
-            System.out.println("Train is NOT SAFE.");
+        List<Bogie> bogieList = new ArrayList<>();
+        for (int i = 0; i < 10000; i++) {
+            bogieList.add(new Bogie("Bogie" + i, i % 100));
         }
+        long startLoop = System.nanoTime();
+        List<Bogie> loopResult = new ArrayList<>();
+        for (Bogie b : bogieList) {
+            if (b.capacity > 50) {
+                loopResult.add(b);
+            }
+        }
+        long endLoop = System.nanoTime();
+        long loopTime = endLoop - startLoop;
+        long startStream = System.nanoTime();
+        List<Bogie> streamResult = bogieList.stream()
+                .filter(b -> b.capacity > 50)
+                .collect(Collectors.toList());
+        long endStream = System.nanoTime();
+        long streamTime = endStream - startStream;
+        System.out.println("\n--- Performance Comparison ---");
+        System.out.println("Loop Time (ns): " + loopTime);
+        System.out.println("Stream Time (ns): " + streamTime);
     }
 }
